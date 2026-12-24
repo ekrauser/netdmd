@@ -32,7 +32,8 @@ Good to know:
 
 - **Only the PC on the cable can reach the display there.** Home Assistant on
   another machine needs Ethernet or WiFi. USB does not switch WiFi off, so
-  pinball over USB and Home Assistant over WiFi go together.
+  pinball over USB and Home Assistant over WiFi should go together. That pair
+  has not been tried yet.
 - **The PC's internet connection is not affected.** The display names no
   router and no name server, so the PC sends nothing else that way.
 - **After power-on USB takes a few seconds.** It waits for the board's
@@ -128,5 +129,6 @@ so nothing compresses, sent by libdmdutil 0.15.0 with 16 ms between pictures.
 
 `lib/dhcp_server` has unit tests (`test/test_dhcp_server`).
 
-Not tested: a power-on with only USB and 5 V, a PC that goes to sleep, Linux
+Not tested: USB together with WiFi (every run above had the Ethernet cable
+in), a power-on with only USB and 5 V, a PC that goes to sleep, Linux
 and macOS, hours of play, a real pinball game.

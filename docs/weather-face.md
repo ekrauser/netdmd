@@ -122,5 +122,8 @@ Run on 2026-12-24, on a PC:
   face came at 20 pictures a second, a message at 30, and a change of the cloud
   colour was taken over while running. Drawing took 3.2 ms a picture.
 
-Not tested in this form: the real display, and a weather entity in °C outside
-the tests.
+On the real display since 2026-12-24, over WiFi, in the AppDaemon add-on:
+drawing takes 5.1 ms a picture there, and the display reports 19 pictures a
+second.
+
+Not tested: a weather entity in °C outside the tests.

@@ -45,8 +45,9 @@ Rules that keep the modules independent:
 - Nothing under `lib/` includes Arduino or STM32 headers, except
   `lib/hub75_stm32` and the `src/stm32/` directories of `lib/netif_esp` and
   `lib/slots`.
-- A sink hands over only complete frames. Protocols with partial updates keep
-  their own working frame and submit on the protocol's "show" signal.
+- A sink hands over only complete frames. Protocols with partial updates keep a
+  working frame and submit on the protocol's "show" signal. On the board the
+  DDP sink's is the compositor's own frame for the stream, which saves 12 KB.
 
 ## Modules
 
@@ -62,6 +63,7 @@ Rules that keep the modules independent:
 | ha | `lib/ha_*`, `test/test_ha*`, `tools/ha/` | `home-assistant.md` | core |
 | updates | `lib/slots`, `lib/update`, `src/boot`, `test/test_update`, `tools/netdmd_update.py`, `[env:boot]`, `[env:nucleo_f439zi_b]` | `updates.md` | core |
 | wifi | `lib/netif_esp`, `src/esp`, `test/test_wifi*`, `[env:esp12]`, `[env:esp_bridge]` | `wifi.md` | core |
+| usb | `src/target/usb.*`, `lib/dhcp_server`, `lib/tinyusb`, `test/test_dhcp_server` | `usb.md` | platform |
 
 `src/target/main.cpp` wires the modules together on the board,
 `src/sim/wiring.cpp` in the simulator.
@@ -89,6 +91,7 @@ C++17. Board RAM as PlatformIO sees it is 192 KB (the chip has a further
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-23 | Wired Ethernet is the main transport. | The shield leaves the Nucleo's Ethernet pins free. Ethernet needs no accurate USB clock, so the board can run on its internal oscillator and start without the ST-Link. |
+| 2026-12-23 | On USB the display is a network adapter, not a serial ZeDMD. | Everything that listens on the network works over it unchanged, and pinball software finds it by address as it does on the network. [USB](usb.md). |
 | 2026-12-23 | Sinks do no I/O. | The same code runs on the board, in the simulator and in the unit tests, so most of it can be tested without a board. |
 | 2026-12-23 | PlatformIO with the Arduino STM32 core. | The core supports this board and brings LwIP Ethernet. |
 | 2026-12-23 | No code is copied from GPL projects (ZeDMD, libzedmd, dmdext). | Protocols are implemented from an understanding of them, with the source file cited in the doc. That is what lets this repo be MIT. |

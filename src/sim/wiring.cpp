@@ -41,7 +41,8 @@ void wire(Wiring& w, netdmd::FrameTarget& display) {
   w.tcp("raw", kRawPort, raw_tcp);
 
   // DDP: WLED-style senders. docs/protocols.md.
-  static netdmd::DdpSink ddp(display);
+  static netdmd::Frame ddp_frame;
+  static netdmd::DdpSink ddp(display, ddp_frame);
   w.udp("ddp", netdmd::config::kDdpPort, ddp);
 
   // DMDStream: anything written against libdmdutil's dmdserver.

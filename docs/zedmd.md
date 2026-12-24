@@ -52,7 +52,7 @@ only on USB (LZ `src/ZeDMDComm.cpp:1165-1213`; the network send path, LZ
 
 | Transport | Carries | netdmd |
 |---|---|---|
-| USB serial | 921600 baud UART bridge or CDC, 64-byte handshake, acknowledged chunks | Not offered. USB needs a clock this board does not have alone ([Hardware](hardware.md)). |
+| USB serial | 921600 baud UART bridge or CDC, 64-byte handshake, acknowledged chunks | Not offered. On a USB cable the display is a network adapter, and the network transport below is used over it ([USB](usb.md)). |
 | Network, TCP | HTTP handshake on port 80, then one TCP connection | Offered. The default. |
 | Network, UDP | HTTP handshake on port 80, then datagrams | Offered, as a setting. |
 | SPI | Raw RGB565 frames for one Pico variant | Not offered. |

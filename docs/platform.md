@@ -316,7 +316,7 @@ all: light. What matters is the burst.
 | `MEM_SIZE` | 8 KB | LwIP's own heap, a static array. Holds what is sent: DHCP, DNS, SNTP, acknowledgements, and replies written by sinks until the peer acknowledges them. |
 | `TCP_SND_BUF`, `TCP_SND_QUEUELEN` | 5840 bytes, 32 pieces | The most one connection can have queued. With no send delay LwIP keeps every `write()` as a piece of its own; its default for this buffer would be 8 pieces, and a sink answering in nine small writes would be refused. |
 | `MEMP_NUM_TCP_PCB` / `_LISTEN` | 24 / 6 | `kMaxTcpConnections` and `kMaxTcpListeners` in `sockets.h`. 160 bytes each. |
-| `MEMP_NUM_UDP_PCB` | 8 | 4 listening ports, DHCP, DNS, SNTP, one spare. |
+| `MEMP_NUM_UDP_PCB` | 8 | 4 listening ports, DHCP, DNS, SNTP, the USB link's DHCP server. |
 | `LWIP_IGMP`, `MEMP_NUM_IGMP_GROUP` | on, 4 | Group membership for `listenUdpGroup`. |
 | `LWIP_STATS` | on, memory and drop counters only | High-water marks for the status report. |
 
@@ -369,10 +369,21 @@ is not called. LwIP's allocations come from its own static pools and heap.
 
 ### Fitting everything in
 
-With WiFi wired in, 2026-12-23: **188,056 of 196,608 bytes** of main RAM, which
-leaves 8,552 for the stack. The status report prints how much of that room has
-never been used (`stack … B never used`): `boardBegin()` fills it with a mark
-and the report counts what is left of it.
+With [USB](usb.md) as well, 2026-12-23: **183,808 of 196,608 bytes** of main
+RAM, which leaves 12,800 for the stack, and about 65,100 of 65,536 bytes of
+core-coupled RAM, which is full. The status report, and
+`tools/netdmd_update.py status` as `stack free`, print how much of the stack's
+room has never been used: `boardBegin()` fills it with a mark and the report
+counts what is left of it. After pinball at full speed over USB: 10.9 KB.
+
+USB takes 9.0 KB of main RAM. What made room there: the DDP sink writes into
+the compositor's own frame for the stream (`Compositor::drawInto()`) in place
+of a 12 KB frame of its own in the core-coupled RAM, and the DMDStream server
+(13.4 KB) moved from main RAM into that space.
+
+The receive ring stays at 16: up to 12 were seen in use (`rx ring max`).
+
+With WiFi, before USB: 188,056 bytes of main RAM.
 
 WiFi takes 17.8 KB: an 8 KB receive ring that DMA writes, so it has to be main
 RAM, and 9.6 KB that only the processor touches, in the core-coupled RAM. What
@@ -444,6 +455,7 @@ the core sets 16 levels with no sub-priority.
 | NMI | Clock security system: the external clock stopped | Fixed, above all | Re-locks the PLL, once per loss, well under 1 ms |
 | HardFault | Any processor fault | Fixed | Records where, resets |
 | Ethernet interrupt | Not enabled; the MAC is polled | | |
+| USB full-speed block, PA9, PA11, PA12 | The [USB](usb.md) network port | 8 | TinyUSB's: moves bytes to and from its buffers |
 | External interrupts | None; buttons are polled | | |
 | Independent watchdog | Resets the board if the loop stops | | No interrupt |
 | Random number generator | Read twice at start-up, then switched off | | |

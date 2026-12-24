@@ -1,0 +1,12 @@
+{
+  "name": "tinyusb",
+  "version": "0.21.0+3914",
+  "description": "TinyUSB 0.21.0 with its pull request 3914, only what a USB network adapter (CDC-NCM) on an STM32F4 needs. MIT.",
+  "homepage": "https://www.tinyusb.org",
+  "license": "MIT",
+  "platforms": "ststm32",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

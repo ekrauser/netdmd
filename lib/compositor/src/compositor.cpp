@@ -23,7 +23,8 @@ std::uint32_t Compositor::timeoutFor(Source src) const {
 }
 
 void Compositor::submit(Source src, const Frame& frame, std::uint32_t now_ms) {
-  slots_[index(src)].frame = frame;
+  Frame& own = slots_[index(src)].frame;
+  if (&frame != &own) own = frame;
   submitDrawn(src, now_ms);
 }
 

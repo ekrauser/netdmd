@@ -24,12 +24,16 @@ class Compositor final : public FrameTarget {
   Compositor();
   explicit Compositor(const Config& cfg);
 
+  // frame may be the source's own frame, from drawInto(): then nothing is
+  // copied.
   void submit(Source src, const Frame& frame, std::uint32_t now_ms) override;
   void release(Source src, std::uint32_t now_ms) override;
 
-  // For a producer without 12 KB of its own to draw in: draw all of the
-  // source's frame here, then call submitDrawn(). Both in one go, with no
-  // other call to this object in between.
+  // For a producer without 12 KB of its own to draw in: draw the source's
+  // frame here, then call submitDrawn(). In one go, with no other call to this
+  // object in between, only whole pictures are ever shown. A producer that
+  // draws in steps (DdpSink) can have a half-drawn one shown, if the display
+  // comes back to this source just then.
   Frame& drawInto(Source src) { return slots_[static_cast<int>(src)].frame; }
   void submitDrawn(Source src, std::uint32_t now_ms);
 

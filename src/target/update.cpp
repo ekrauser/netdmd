@@ -12,12 +12,14 @@
 #include "netdmd/slots/boot_log.h"
 #include "netdmd/slots/layout.h"
 #include "netdmd/slots/stm32_flash.h"
+#include "net.h"
 #include "sockets.h"
 #if __has_include("update_key.h")
 #include "update_key.h"
 #else
 #error "No signing key yet. Run: tools/netdmd_update.py keygen (docs/updates.md)"
 #endif
+#include "usb.h"
 #include "wifi.h"
 
 namespace netdmd {
@@ -142,7 +144,13 @@ void ThisBoard::describe(char* out, std::size_t cap) {
                 clockSource() == ClockSource::External ? "external" : "internal",
                 static_cast<unsigned long>(clockSinceMs()));
   const std::size_t m = std::strlen(out);
-  wifiDescribe(out + m, cap - m);
+  std::snprintf(out + m, cap - m, " stack_free=%lu rx_ring_max=%lu",
+                static_cast<unsigned long>(stackNeverUsed()),
+                static_cast<unsigned long>(netCounters().rx_burst_max));
+  const std::size_t u = std::strlen(out);
+  usbDescribe(out + u, cap - u);
+  const std::size_t w = std::strlen(out);
+  wifiDescribe(out + w, cap - w);
 }
 
 const char* ThisBoard::refusal() {

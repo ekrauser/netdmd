@@ -10,6 +10,7 @@
 #include <cstring>
 #include <new>
 
+#include "netdmd/compositor.h"
 #include "netdmd/sink_ddp.h"
 
 using netdmd::DdpSink;
@@ -47,14 +48,15 @@ struct Recorder final : netdmd::FrameTarget {
   }
 };
 
-// The sink between two guard blocks. The working frame is the sink's last
-// member, so a write past its end lands in `after`.
+// The working frame between two guard blocks: a write outside it lands in one
+// of them.
 struct Guarded {
   std::uint8_t before[64];
-  DdpSink sink;
+  Frame work;
   std::uint8_t after[64];
+  DdpSink sink;
 
-  Guarded(netdmd::FrameTarget& t, const DdpSink::Config& c) : sink(t, c) {
+  Guarded(netdmd::FrameTarget& t, const DdpSink::Config& c) : sink(t, work, c) {
     std::memset(before, 0xA5, sizeof(before));
     std::memset(after, 0xA5, sizeof(after));
   }
@@ -434,6 +436,42 @@ static void test_zero_length_push_shows_the_buffer_again() {
   assertShown();
 }
 
+// On the board the working frame is the compositor's own.
+static void test_working_frame_inside_the_compositor() {
+  static netdmd::Compositor comp;
+  static Frame shown;
+  static Frame idle;
+  idle.fill(9, 9, 9);
+  comp.submit(Source::Idle, idle, 0);
+  DdpSink sink(comp, comp.drawInto(Source::Stream));
+  TEST_ASSERT_TRUE(comp.poll(0, shown));
+  TEST_ASSERT_EQUAL_UINT8(9, shown.rgb[0]);
+
+  // Data without a push changes nothing on the display.
+  const std::uint8_t red[3] = {200, 0, 0};
+  std::size_t n = makePacket(kV1, 1, 0x0B, 1, 0, 3, red, 3);
+  sink.datagram(pkt, n, nullptr, 10);
+  TEST_ASSERT_FALSE(comp.poll(10, shown));
+  TEST_ASSERT_EQUAL_UINT8(9, shown.rgb[0]);
+
+  // The push shows it, with what came before the push.
+  const std::uint8_t green[3] = {0, 100, 0};
+  n = makePacket(kV1 | kPush, 2, 0x0B, 1, 3, 3, green, 3);
+  sink.datagram(pkt, n, nullptr, 20);
+  TEST_ASSERT_TRUE(comp.poll(20, shown));
+  TEST_ASSERT_EQUAL_UINT8(200, shown.rgb[0]);
+  TEST_ASSERT_EQUAL_UINT8(100, shown.rgb[4]);
+  TEST_ASSERT_EQUAL_UINT8(0, shown.rgb[6]);
+
+  // A later packet changes its own pixels and keeps the rest.
+  n = makePacket(kV1 | kPush, 3, 0x0B, 1, 6, 3, red, 3);
+  sink.datagram(pkt, n, nullptr, 30);
+  TEST_ASSERT_TRUE(comp.poll(30, shown));
+  TEST_ASSERT_EQUAL_UINT8(200, shown.rgb[0]);
+  TEST_ASSERT_EQUAL_UINT8(100, shown.rgb[4]);
+  TEST_ASSERT_EQUAL_UINT8(200, shown.rgb[6]);
+}
+
 static void test_push_before_any_data_shows_black() {
   DdpSink& sink = makeDefault();
   sendPush(sink);
@@ -741,6 +779,7 @@ static int runAll() {
   RUN_TEST(test_offset_is_big_endian);
   RUN_TEST(test_packets_in_any_order);
   RUN_TEST(test_zero_length_push_shows_the_buffer_again);
+  RUN_TEST(test_working_frame_inside_the_compositor);
   RUN_TEST(test_push_before_any_data_shows_black);
   RUN_TEST(test_push_to_all_devices_id);
   RUN_TEST(test_no_push_no_frame);

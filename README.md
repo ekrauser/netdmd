@@ -10,6 +10,8 @@ pinball.
   DMDStream (libdmdutil's `dmdserver`), over the board's wired Ethernet port.
 - **WiFi without a cable**, through the ESP-12 module on the shield. The
   module works as a plain network card, so everything works the same way.
+- **Or on a USB cable**: to the PC it is a network adapter with the display
+  behind it. Windows 11 sets it up by itself.
 - **Home Assistant finds it by itself**, as an ESPHome device: brightness,
   on and off, the clock's style, frame rate and more. Encrypted. Nothing to
   install.
@@ -47,7 +49,7 @@ Very young: written in December 2026, and running on one display.
 
 | | |
 |---|---|
-| Panel, Ethernet, WiFi, Home Assistant, DDP, network updates | Work on the real display |
+| Panel, Ethernet, WiFi, USB, Home Assistant, DDP, network updates | Work on the real display. USB with Windows 11 only so far |
 | Pinball | dmdext 3.0.0 and libdmdutil 0.15.0 drive the same code on a PC, picture for picture. **Not tried yet with a real game on the real display** |
 | Restoring PIN2DMD from the backup | Not tried yet |
 | DMDStream on the board | Not tried yet with a real sender |
@@ -100,8 +102,8 @@ is the page to read before changing code.
 
 ## Licence
 
-[MIT](LICENSE). Two libraries are included with licences of their own: miniz
-(MIT, `lib/sink_zedmd/third_party/miniz`) and Monocypher (BSD-2-Clause or CC0,
-`lib/monocypher`). PlatformIO downloads the Arduino cores and the LwIP and
+[MIT](LICENSE). Three libraries are included with licences of their own:
+miniz (MIT, `lib/sink_zedmd/third_party/miniz`), Monocypher (BSD-2-Clause or
+CC0, `lib/monocypher`) and TinyUSB (MIT, `lib/tinyusb`). PlatformIO downloads the Arduino cores and the LwIP and
 Ethernet libraries when it builds; their licences apply to a firmware file you
 pass on.

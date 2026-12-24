@@ -15,6 +15,13 @@
 #define NETDMD_TIME_SERVER "time.cloudflare.com"
 #endif
 
+// The display's address on the USB cable, a network of its own with only the
+// PC on it. Change it if your network uses 192.168.128.x. The PC gets the
+// next address. docs/usb.md.
+#ifndef NETDMD_USB_ADDRESS
+#define NETDMD_USB_ADDRESS {192, 168, 128, 32}
+#endif
+
 // The clock's time zone: one of netdmd::idle::zones (lib/idle, local_time.h),
 // or minutes east of UTC and a daylight-saving rule, for example
 //   (netdmd::idle::Zone{60, netdmd::idle::DstRule::None})

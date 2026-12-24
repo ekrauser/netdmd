@@ -38,8 +38,8 @@ Consequences for netdmd:
 
 - Start on the internal 16 MHz oscillator (HSI) through the PLL. Use the
   external 8 MHz only if it is present, and never wait for it.
-- USB device mode needs a clock more accurate than HSI. netdmd does not depend
-  on USB.
+- USB device mode needs a clock more accurate than HSI, so the USB port starts
+  with the external clock ([USB](usb.md)). Nothing else depends on it.
 - Ethernet timing comes from the PHY's own crystal and is unaffected.
 - Move to the external clock when it appears after the start
   ([platform.md](platform.md#clock)).

@@ -19,7 +19,6 @@ table, build without warnings, and try it on a PC.
 | `src/class/cdc/cdc.h` | `40bfcfda287a7556d31e0a6ea607b9b4340be32436c3af0099b08ece6e853312` |
 | `src/class/net/ncm.h` | `5a0c5298baf6751e042c1d623b7672aa8c676b963ae91c17e3c22dc2cce03c8c` |
 | `src/class/net/ncm_device.c` | `62b1175da8e22e7da3564c4e0c9f84736d0cbf98dcd07b90546ea2314723ae7c` |
-| `src/class/net/ncm_device.c.orig` | `7a73d088e40a32064d4142a78dfb72745e01c04b7abdfb6fed4392bdcdc3e30b` |
 | `src/class/net/net_device.h` | `b37e93501274f620f6a6bc23f7e68ff5e04a496fea6439655ecdd51e256f15e9` |
 | `src/common/tusb_common.h` | `a664fab5d2c3c635f64eca7a379e76934cb3ba6969b99260064946573e5396b1` |
 | `src/common/tusb_compiler.h` | `7f726abb8a3de111f55d95de60d6f9607d3464eb52b7780f37b1e10dae19ecfc` |

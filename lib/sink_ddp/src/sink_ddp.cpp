@@ -43,9 +43,10 @@ bool isRgbType(std::uint8_t type) {
 
 }  // namespace
 
-DdpSink::DdpSink(FrameTarget& target) : DdpSink(target, Config{}) {}
+DdpSink::DdpSink(FrameTarget& target, Frame& work) : DdpSink(target, work, Config{}) {}
 
-DdpSink::DdpSink(FrameTarget& target, const Config& cfg) : target_(target) {
+DdpSink::DdpSink(FrameTarget& target, Frame& work, const Config& cfg)
+    : target_(target), work_(work) {
   setConfig(cfg);
 }
 

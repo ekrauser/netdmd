@@ -139,8 +139,12 @@ The board uses the default. Doubling a 64-wide canvas is not implemented.
 - **Storage, JSON control, config, status and DMX packets are dropped.**
 - **The 1440-byte packet limit is not enforced.** Any datagram size is taken.
 - **The working frame is never cleared by time.** After a pause of any length
-  a row band still lands on the last picture this sink held. A
-  sender covers it itself: blank once before relying on bands.
+  a row band still lands on the last picture. On the board that is the last
+  picture of any stream, DMDStream's included: the sink draws into the
+  compositor's frame. A sender covers it itself: blank once before relying on
+  bands.
+- **A half-drawn frame can be seen once**, on the board, when a pinball host
+  leaves while a frame is arriving. The next push replaces it.
 - **One working frame for all senders.** The sink is not told who sent a
   datagram. Two senders at once draw over each other.
 - **The sink never calls `release`.** When the sender stops, the display falls

@@ -131,6 +131,9 @@ dmdext.exe test -d zedmdwifi --zedmd-wifi-address=192.0.2.10
 dmdext.exe mirror --source=pinballfx3 -d zedmdwifi --zedmd-wifi-address=192.0.2.10
 ```
 
+On a [USB](usb.md) cable the address is 192.168.128.32. The output is called
+`zedmdwifi` whatever the link.
+
 Name the output with `-d zedmdwifi`. The default, `-d auto`, also looks for
 USB displays.
 

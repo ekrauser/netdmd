@@ -9,6 +9,7 @@
 #include "ccm.h"
 #include "net.h"
 #include "netif_esp/esp_wifi.h"
+#include "usb.h"
 
 namespace netdmd {
 namespace platform {
@@ -165,7 +166,10 @@ bool boardAddress(std::uint8_t out[4]) {
     octets(g_ip, out);
     return true;
   }
-  return netAddressOctets(out);
+  if (netAddressOctets(out)) return true;
+  if (!usbReady()) return false;
+  usbAddress(out);
+  return true;
 }
 
 }  // namespace platform

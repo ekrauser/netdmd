@@ -3,7 +3,8 @@
 New firmware for the display goes in over the network, by cable or WiFi. The
 board's firmware and the WiFi module's are **one update**: one file, one
 version, one command. If the new version does not work, both chips go back to
-the one before. USB is needed for the first installation and for rescue.
+the one before. The programming port is needed for the first installation and
+for rescue.
 
 [Tests on the display](#tests-on-the-display) has what was tried on the real
 one.

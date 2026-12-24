@@ -1,11 +1,12 @@
 // DDP receiver (http://www.3waylabs.com/ddp/). One DdpSink per UDP port.
 //
-// It keeps a working frame, writes each packet's data into it at the packet's
-// byte offset, and submits the frame as Source::Stream when a packet carries
-// the push flag. It never answers: reply is unused.
+// It writes each packet's data into a working frame at the packet's byte
+// offset, and submits that frame as Source::Stream when a packet carries the
+// push flag. It never answers: reply is unused.
 //
-// A DdpSink holds a Frame (12 KB). Declare it static or as a member of a
-// long-lived object, never on the stack. What is accepted, every limit and
+// The working frame is the caller's and outlives the sink. Where 12 KB are
+// hard to find it can be the compositor's own frame for the stream
+// (Compositor::drawInto(Source::Stream)). What is accepted, every limit and
 // every counter: docs/protocols.md.
 #pragma once
 
@@ -56,8 +57,9 @@ class DdpSink final : public DatagramSink {
     std::uint32_t sequence_jumps = 0;
   };
 
-  explicit DdpSink(FrameTarget& target);
-  DdpSink(FrameTarget& target, const Config& cfg);
+  // Both blank the working frame.
+  DdpSink(FrameTarget& target, Frame& work);
+  DdpSink(FrameTarget& target, Frame& work, const Config& cfg);
 
   void datagram(const std::uint8_t* data, std::size_t len, ByteWriter* reply,
                 std::uint32_t now_ms) override;
@@ -75,13 +77,13 @@ class DdpSink final : public DatagramSink {
   void apply(std::uint32_t offset, const std::uint8_t* data, std::uint32_t len);
 
   FrameTarget& target_;
+  Frame& work_;
   Config cfg_;
   std::uint32_t canvas_bytes_ = 0;  // canvas_width * kHeight * 3
   std::uint32_t row_bytes_ = 0;     // canvas_width * 3
   std::uint32_t x0_bytes_ = 0;      // byte column of the canvas's left edge
   std::uint8_t last_seq_ = 0;       // 0: none seen yet
   Stats stats_;
-  Frame work_;
 };
 
 }  // namespace netdmd

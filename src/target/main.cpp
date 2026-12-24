@@ -32,6 +32,7 @@
 #include "sntp.h"
 #include "sockets.h"
 #include "update.h"
+#include "usb.h"
 #include "wifi.h"
 
 namespace {
@@ -72,7 +73,7 @@ void idleBegin() {
 // Draws into the compositor's own frame: a second one would cost 12 KB.
 void idlePoll(std::uint32_t now_ms, Compositor& compositor, bool hidden) {
   idle::NetworkStatus net;  // starts with the host name and the version
-  net.link_up = platform::netLinkUp() || platform::wifiReady();
+  net.link_up = platform::netLinkUp() || platform::wifiReady() || platform::usbReady();
   std::uint8_t ip[4];
   if (platform::boardAddress(ip)) net.setAddress(ip[0], ip[1], ip[2], ip[3]);
   g_idle.setNetwork(net);
@@ -106,8 +107,9 @@ void registerSinks(FrameTarget& target) {
 
   // DDP and DMDStream: docs/protocols.md.
   listening(g_ddp != nullptr && listenUdp(config::kDdpPort, *g_ddp), "DDP, UDP 4048");
-  static DmdStreamServer dmdstream(target);
-  listening(listenTcp(config::kDmdStreamPort, dmdstream), "DMDStream, TCP 6789");
+  auto* const dmdstream = ccmNew<DmdStreamServer>(target);
+  listening(dmdstream != nullptr && listenTcp(config::kDmdStreamPort, *dmdstream),
+            "DMDStream, TCP 6789");
 
   // Pinball: answers as a ZeDMD reached by address. docs/pinball.md. The
   // default settings announce TCP, so the UDP port stays closed.
@@ -185,7 +187,8 @@ Compositor* g_compositor = nullptr;
 // What setup() places in the core-coupled RAM must fit it. 64 bytes cover
 // alignment. An object added there is added here.
 static_assert(sizeof(Compositor) + sizeof(DdpSink) + sizeof(netif_esp::EspWifi) +
-                      sizeof(ha::EsphomeServer) + sizeof(update::Server) + 64 <=
+                      sizeof(ha::EsphomeServer) + sizeof(update::Server) +
+                      sizeof(DmdStreamServer) + 64 <=
                   platform::kCcmBytes - platform::kCcmReservedBytes,
               "the core-coupled RAM is over-committed");
 
@@ -242,6 +245,7 @@ void logStatus() {
           static_cast<unsigned long>(stackNeverUsed()));
   netLogStatus();
   wifiLogStatus();
+  usbLogStatus();
   socketsLogStatus();
   timeLogStatus();
   updateLogStatus();
@@ -291,7 +295,10 @@ void setup() {
   // Frames that only the processor touches live in the core-coupled RAM.
   ccmBegin();
   g_compositor = ccmNew<Compositor>();
-  if (g_compositor != nullptr) g_ddp = ccmNew<DdpSink>(*g_compositor);
+  if (g_compositor != nullptr) {
+    // It draws in the compositor's own frame for the stream.
+    g_ddp = ccmNew<DdpSink>(*g_compositor, g_compositor->drawInto(Source::Stream));
+  }
   if (g_compositor == nullptr || g_ddp == nullptr) {
     raiseFault("out of core-coupled RAM");
     for (;;) {
@@ -319,6 +326,7 @@ void setup() {
   if (!wifiBegin(config::kHostname, module.data, module.size, module.build)) {
     raiseFault("no room for WiFi");
   }
+  usbBegin(config::kHostname);
   registerSinks(*g_compositor);
 #ifdef NETDMD_BENCH_ECHO
   benchEchoBegin();  // bench aid, not in the normal build: echo on port 7
@@ -341,6 +349,7 @@ void loop() {
   // do with the tick as it is at that moment.
   netService(millis());
   wifiPoll(millis());
+  usbService(millis());
   std::uint32_t handshake_us = 0;
   if (g_random.takeStamp(handshake_us)) {
     logLine("ha: encrypted handshake, %lu us of arithmetic",
@@ -375,7 +384,7 @@ void loop() {
   idlePoll(now_ms, *g_compositor, g_compositor->shown() != Source::Idle);
   showIfChanged(now_ms);
 
-  ledsService(now_ms, netLinkUp() || wifiReady(), onNetwork());
+  ledsService(now_ms, netLinkUp() || wifiReady() || usbReady(), onNetwork() || usbReady());
 
   const std::uint32_t took_us = micros() - started_us;
   if (took_us > g_loop_max_us) g_loop_max_us = took_us;

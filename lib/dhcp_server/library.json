@@ -1,0 +1,9 @@
+{
+  "name": "dhcp_server",
+  "version": "0.1.0",
+  "description": "DHCP answers for a link with one other machine on it: the PC at the other end of the USB cable. Free of any I/O.",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

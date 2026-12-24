@@ -14,6 +14,7 @@ nav:
   - Idle content: idle.md
   - Home Assistant: home-assistant.md
   - WiFi (ESP-12): wifi.md
+  - USB: usb.md
   - Updates over the network: updates.md
   - Simulator: simulator.md
   - Backup, restore and flashing: flashing.md

@@ -8,7 +8,7 @@ firmware on that board.
 - [Hardware](hardware.md): board, shield wiring, clock, panels.
 - [Protocols](protocols.md): the frame protocols it accepts.
 - [Pinball compatibility](pinball.md): the requirement and how it is met.
-- [Home Assistant](home-assistant.md), [WiFi](wifi.md).
+- [Home Assistant](home-assistant.md), [WiFi](wifi.md), [USB](usb.md).
 - [ZeDMD protocol notes](zedmd.md), [Panel driver](hub75.md),
   [Board platform](platform.md), [Idle content](idle.md),
   [Simulator](simulator.md): one page per module.

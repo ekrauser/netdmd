@@ -49,6 +49,8 @@ PIN2DMD V4 shield). Read `README.md`, then `docs/index.md` and
   connection: entities, encryption, finding the display on the network.
 - `docs/wifi.md` — read when working on the ESP-12 module, its firmware or the
   link to it.
+- `docs/usb.md` — read when working on the USB network port, TinyUSB or the
+  clock it needs.
 - `docs/updates.md` — read before installing a new version, before anything
   that writes to the flash, and when changing the bootloader or the slots.
 - `docs/simulator.md` — read to run netdmd on the host or to test a sender

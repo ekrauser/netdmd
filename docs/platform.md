@@ -374,7 +374,7 @@ RAM, which leaves 12,800 for the stack, and about 65,100 of 65,536 bytes of
 core-coupled RAM, which is full. The status report, and
 `tools/netdmd_update.py status` as `stack free`, print how much of the stack's
 room has never been used: `boardBegin()` fills it with a mark and the report
-counts what is left of it. After pinball at full speed over USB: 10.9 KB.
+counts what is left of it. After pinball at full speed over USB with WiFi on: 10.6 KB.
 
 USB takes 9.0 KB of main RAM. What made room there: the DDP sink writes into
 the compositor's own frame for the stream (`Compositor::drawInto()`) in place

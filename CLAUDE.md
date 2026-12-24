@@ -47,6 +47,8 @@ PIN2DMD V4 shield). Read `README.md`, then `docs/index.md` and
 - `docs/idle.md` — read when working on the built-in content.
 - `docs/home-assistant.md` — read when working on the Home Assistant
   connection: entities, encryption, finding the display on the network.
+- `docs/weather-face.md` — read when working on the weather clock and alerts
+  that AppDaemon draws (`appdaemon/`): install, settings, tests.
 - `docs/wifi.md` — read when working on the ESP-12 module, its firmware or the
   link to it.
 - `docs/usb.md` — read when working on the USB network port, TinyUSB or the

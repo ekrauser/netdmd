@@ -1,0 +1,12 @@
+{
+  "name": "sink_ddp",
+  "version": "0.1.0",
+  "description": "DDP (UDP 4048) receiver: datagrams in, complete frames out. No I/O.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

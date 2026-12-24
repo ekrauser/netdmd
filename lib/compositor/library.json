@@ -1,0 +1,12 @@
+{
+  "name": "compositor",
+  "version": "0.1.0",
+  "description": "Picks which source owns the display: pinball over stream over idle.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

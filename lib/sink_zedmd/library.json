@@ -1,0 +1,12 @@
+{
+  "name": "sink_zedmd",
+  "version": "0.1.0",
+  "description": "Answers as a ZeDMD reached by address, so stock pinball software (dmd-extensions, libdmdutil) drives the display. No I/O of its own.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

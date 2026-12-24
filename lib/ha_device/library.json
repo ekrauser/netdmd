@@ -1,0 +1,11 @@
+{
+  "name": "ha_device",
+  "version": "0.1.0",
+  "description": "The one interface through which the Home Assistant code reads and controls the display.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include"
+  }
+}

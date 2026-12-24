@@ -1,0 +1,41 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# The PIN2DMD activation key and any dump of the controller's flash (which
+# contains the vendor's firmware and that key) never go in git.
+*.key
+*backup*/
+*.bin
+*.dump.bin
+
+# direnv
+.direnv/
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*:Zone.Identifier
+
+# this display's own settings and signing key (docs/updates.md)
+/src/target/settings_local.h
+/src/target/update_key.h
+*.pem
+
+# agent worktrees
+.claude/worktrees/
+
+# simulator output
+*.ppm
+/out/
+
+# Python
+__pycache__/

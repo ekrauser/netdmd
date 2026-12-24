@@ -1,0 +1,11 @@
+{
+  "name": "monocypher",
+  "version": "4.0.2",
+  "description": "Monocypher 4.0.2, unmodified: X25519, ChaCha20 and Poly1305 for lib/ha_esphome. BSD-2-Clause or CC0-1.0.",
+  "homepage": "https://monocypher.org",
+  "license": "BSD-2-Clause OR CC0-1.0",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "src"
+  }
+}

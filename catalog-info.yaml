@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: netdmd
+  title: "netdmd (network dot-matrix display)"
+  description: "Own firmware for the 128x32 LED dot-matrix display (NUCLEO-F439ZI on the PIN2DMD V4 shield): frames over wired Ethernet for everyday use, and a drop-in DMD for virtual pinball."
+  tags: [firmware, stm32, hub75, pinball, display]
+  annotations:
+    github.com/project-slug: ekrauser/netdmd
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: firmware
+  lifecycle: experimental
+  owner: group:default/infra
+  system: home-automation

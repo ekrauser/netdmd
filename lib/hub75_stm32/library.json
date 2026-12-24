@@ -1,0 +1,15 @@
+{
+  "name": "hub75_stm32",
+  "version": "0.1.0",
+  "description": "STM32F439 scan engine for the HUB75 panel: TIM8 paced DMA to GPIOE, TIM3 one-pulse output enable. Implements netdmd::Panel.",
+  "platforms": "ststm32",
+  "frameworks": "arduino",
+  "dependencies": {
+    "netdmd_core": "*",
+    "hub75": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

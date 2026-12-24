@@ -1,0 +1,9 @@
+{
+  "name": "netdmd_core",
+  "version": "0.1.0",
+  "description": "Frame format and the interfaces every netdmd module shares.",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

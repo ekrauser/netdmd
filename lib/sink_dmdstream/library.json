@@ -1,0 +1,12 @@
+{
+  "name": "sink_dmdstream",
+  "version": "0.1.0",
+  "description": "DMDStream (libdmdutil dmdserver, TCP 6789) receiver: bytes in, complete frames out. No I/O.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

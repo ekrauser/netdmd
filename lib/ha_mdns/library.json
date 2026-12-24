@@ -1,0 +1,13 @@
+{
+  "name": "ha_mdns",
+  "version": "0.1.0",
+  "description": "mDNS/DNS-SD responder that lets Home Assistant discover the display, free of any I/O.",
+  "dependencies": {
+    "netdmd_core": "*",
+    "ha_device": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

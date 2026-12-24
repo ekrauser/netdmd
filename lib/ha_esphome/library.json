@@ -1,0 +1,14 @@
+{
+  "name": "ha_esphome",
+  "version": "0.1.0",
+  "description": "Makes the display a Home Assistant device: the server side of the ESPHome native API, free of any I/O.",
+  "dependencies": {
+    "netdmd_core": "*",
+    "ha_device": "*",
+    "monocypher": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

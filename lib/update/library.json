@@ -1,0 +1,6 @@
+{
+  "name": "update",
+  "version": "1.0.0",
+  "description": "Signed updates over the network. docs/updates.md.",
+  "build": { "srcDir": "src", "includeDir": "include" }
+}

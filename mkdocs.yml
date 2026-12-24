@@ -1,0 +1,19 @@
+site_name: netdmd
+docs_dir: docs
+plugins:
+  - techdocs-core
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Hardware: hardware.md
+  - Protocols: protocols.md
+  - Pinball compatibility: pinball.md
+  - ZeDMD protocol notes: zedmd.md
+  - Panel driver: hub75.md
+  - Board platform: platform.md
+  - Idle content: idle.md
+  - Home Assistant: home-assistant.md
+  - WiFi (ESP-12): wifi.md
+  - Updates over the network: updates.md
+  - Simulator: simulator.md
+  - Backup, restore and flashing: flashing.md

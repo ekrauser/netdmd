@@ -1,0 +1,21 @@
+# configuration.yaml of the throwaway Home Assistant that
+# check_homeassistant.py starts. Nothing in it is specific to netdmd: the
+# device is added afterwards through the API, the way a user would add it
+# in the UI. {port} is filled in at run time.
+homeassistant:
+  name: netdmd check
+http:
+  server_host: 127.0.0.1
+  server_port: {port}
+api:
+auth:
+onboarding:
+websocket_api:
+config:
+repairs:
+zeroconf:
+logger:
+  default: warning
+  logs:
+    homeassistant.components.esphome: debug
+    homeassistant.components.zeroconf: info

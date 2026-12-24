@@ -1,0 +1,12 @@
+{
+  "name": "idle",
+  "version": "0.1.0",
+  "description": "Built-in content shown when nobody is sending: clock and status screens.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

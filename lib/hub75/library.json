@@ -1,0 +1,12 @@
+{
+  "name": "hub75",
+  "version": "0.1.0",
+  "description": "Portable half of the HUB75 panel driver: gamma, colour order, frame packing, scan timing arithmetic, test patterns.",
+  "dependencies": {
+    "netdmd_core": "*"
+  },
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "netif_esp",
+  "version": "0.1.0",
+  "description": "Optional WiFi through the shield's ESP-12. Portable: link framing, host and module state machines, ROM-loader client. src/stm32 is the board side (USART2 with DMA, LwIP interface) and compiles to nothing on any other platform.",
+  "frameworks": "*",
+  "platforms": ["ststm32", "espressif8266", "native"],
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

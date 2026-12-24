@@ -34,9 +34,10 @@ Spec: <https://www.3waylabs.com/ddp/> (read 2026-12-23, "Last update
   now". The buffer is not cleared between packets, and packets may arrive in
   any order. A push packet may carry no data.
 
-**The reference sender** of these pages is the renderer this display was made
-for. It is not public; `tools/ddp_send.py` sends the same packets, compared
-byte for byte on 2026-12-23. What it does:
+**The reference sender** of these pages is a renderer for a 64x32 panel, which
+is not public. `tools/ddp_send.py` sends the same packets, compared byte for
+byte on 2026-12-23, and so does the [weather face](weather-face.md), whole
+frames only. What it does:
 
 - Header `struct.pack('!BBBBIH', flags, seq, 0x01, 0x01, offset, length)`:
   data type byte `0x01`, destination `0x01`. Sequence rolls 1 to 15.

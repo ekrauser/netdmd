@@ -9,6 +9,8 @@ firmware on that board.
 - [Protocols](protocols.md): the frame protocols it accepts.
 - [Pinball compatibility](pinball.md): the requirement and how it is met.
 - [Home Assistant](home-assistant.md), [WiFi](wifi.md), [USB](usb.md).
+- [Weather face](weather-face.md): an optional weather clock with alerts, drawn
+  by Home Assistant's AppDaemon.
 - [ZeDMD protocol notes](zedmd.md), [Panel driver](hub75.md),
   [Board platform](platform.md), [Idle content](idle.md),
   [Simulator](simulator.md): one page per module.
@@ -68,3 +70,4 @@ most of the work and its tests are from 2026-12-23.
 | `src/sim` | Host simulator |
 | `test/` | Unit tests, run on the host |
 | `tools/` | Host scripts: updates, test senders, checks against real peers |
+| `appdaemon/` | The weather face for Home Assistant's AppDaemon, with its tests |

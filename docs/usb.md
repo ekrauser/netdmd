@@ -32,8 +32,7 @@ Good to know:
 
 - **Only the PC on the cable can reach the display there.** Home Assistant on
   another machine needs Ethernet or WiFi. USB does not switch WiFi off, so
-  pinball over USB and Home Assistant over WiFi should go together. That pair
-  has not been tried yet.
+  pinball over USB and Home Assistant over WiFi go together.
 - **The PC's internet connection is not affected.** The display names no
   router and no name server, so the PC sends nothing else that way.
 - **After power-on USB takes a few seconds.** It waits for the board's
@@ -124,11 +123,13 @@ so nothing compresses, sent by libdmdutil 0.15.0 with 16 ms between pictures.
 | dmdext 3.0.0, `test -d zedmdwifi` | Finds the display and shows its picture |
 | Worst case over USB, 30 s, Ethernet also in | 60.5 pictures a second shown, nothing dropped |
 | The same over Ethernet, for comparison | About 60 |
+| Ethernet cable pulled, USB in | WiFi answers; Home Assistant and its picture stream came back by themselves about 2 min 20 s later. For the first 90 s Home Assistant had not noticed that the old connection was dead |
+| Worst case over USB, 30 s, with Home Assistant connected over WiFi | 59.8 pictures a second shown, nothing dropped on USB. Home Assistant saw the source change to pinball and back, and all 28 HTTP requests over WiFi were answered |
+| Picture stream over WiFi, USB in | 19.7 pictures a second. The WiFi module drops 1.6 packets a second, as it did before there was USB ([WiFi](wifi.md)) |
 | Update pushed over USB | 29 s, restart included |
-| Stack never used, after all that | 10.9 KB |
+| Stack never used, after all that | 10.6 KB |
 
 `lib/dhcp_server` has unit tests (`test/test_dhcp_server`).
 
-Not tested: USB together with WiFi (every run above had the Ethernet cable
-in), a power-on with only USB and 5 V, a PC that goes to sleep, Linux
+Not tested: a power-on with only USB and 5 V, a PC that goes to sleep, Linux
 and macOS, hours of play, a real pinball game.

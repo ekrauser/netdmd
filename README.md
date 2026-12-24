@@ -15,6 +15,8 @@ pinball.
 - **Home Assistant finds it by itself**, as an ESPHome device: brightness,
   on and off, the clock's style, frame rate and more. Encrypted. Nothing to
   install.
+- **A weather clock with alerts**, if you run AppDaemon with Home Assistant:
+  [Weather face](docs/weather-face.md).
 - **Virtual pinball.** It answers as a ZeDMD on the network, which dmdext,
   libdmdutil and so Visual Pinball already know.
 - **Stands alone.** 5 V is enough: no PC, no USB cable. When nobody sends, it

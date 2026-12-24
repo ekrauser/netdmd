@@ -1,0 +1,21 @@
+# Settings of the weather face (docs/weather-face.md). Copy this file to
+# netdmd_face.yaml, which git ignores, and fill in your own names.
+netdmd_face:
+  module: netdmd_face.app
+  class: NetdmdFace
+  # The display's address: from Home Assistant, or fixed, or both. With both,
+  # the fixed one is used while the sensor has no value.
+  entity_ip: sensor.netdmd_ip_address
+  # display_ip: 192.0.2.10
+  entity_weather: weather.home            # the only entity it cannot do without
+  # Everything below may be left out.
+  theme: synthwave                        # cyberpunk, synthwave, terminal
+  # entity_theme: input_select.netdmd_theme
+  # entity_condition: input_select.netdmd_condition
+  # entity_clouds: input_select.netdmd_cloud_color
+  # entity_face: input_boolean.netdmd_face
+  # entity_mute: input_boolean.netdmd_mute
+  # entity_enable: input_boolean.netdmd_enable
+  # message_event: netdmd_message
+  # fps_face: 20
+  # fps_message: 30

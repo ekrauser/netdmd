@@ -39,3 +39,6 @@ Thumbs.db
 
 # Python
 __pycache__/
+
+# this display's own settings for the weather face (docs/weather-face.md)
+/appdaemon/netdmd_face.yaml

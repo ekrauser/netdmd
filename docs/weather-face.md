@@ -91,7 +91,7 @@ icons.
 | `picture.py` | Draws the face and the alerts. Pure functions: the same moment gives the same picture |
 | `clouds.py` | The clouds, and their colours |
 | `art.py` | Sun, moon, fog and wind, and the themes |
-| `colours.py` | Text colours from temperature, condition and time of day |
+| `colours.py` | Text colours from temperature, condition and time of day. `synthwave` colours the temperature by its value alone |
 | `icons.py`, `icon_*.py` | The alert icons and the rules that pick one |
 | `fonts.py` | The firmware's own fonts, written by `appdaemon/tools/convert_fonts.py` |
 | `ddp.py` | Splits a picture into packets |

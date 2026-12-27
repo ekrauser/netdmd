@@ -40,6 +40,17 @@ THEMES = {
                    [180, 112], [215, 122], [250, 130], [275, 136]], 0.65, 0.35)}
 
 
+# degrees F -> the temperature's own colour, blue through green and gold to red
+HEAT = [[10, (150, 190, 255)], [32, (70, 200, 255)], [52, (50, 230, 190)], [66, (150, 235, 80)],
+        [78, (255, 210, 60)], [90, (255, 120, 30)], [102, (255, 40, 30)]]
+
+
+def heat(temp_f):
+    """The colour of a temperature: [r, g, b]."""
+    t = _num(temp_f, 70)
+    return [int(round(pw(t, [[f, c[i]] for f, c in HEAT]))) for i in range(3)]
+
+
 def pw(x, pts):
     """Piecewise-linear interp over [[x, y], ...]; clamps outside the range."""
     y = pts[0][1]

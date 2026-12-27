@@ -25,9 +25,15 @@ COND_TEXT = {0: "SUNNY", 1: "CLEAR", 2: "PARTLY", 3: "CLOUDY", 4: "RAIN",
              5: "STORM", 6: "SNOW", 7: "FOG", 8: "WINDY", 9: "PARTLY"}
 # top, middle and bottom of the clock digits
 ACCENT = {"cyberpunk": ((0, 229, 255), (160, 60, 255), (255, 47, 160)),
-          "synthwave": ((255, 196, 80), (255, 60, 130), (150, 70, 255)),
+          "synthwave": ((255, 226, 120), (255, 140, 60), (255, 62, 90)),
           "terminal": ((210, 255, 120), (57, 255, 20), (0, 140, 40))}
-GLOW = {"cyberpunk": (0, 12, 30), "synthwave": (30, 4, 34), "terminal": (2, 20, 4)}
+GLOW = {"cyberpunk": (0, 12, 30), "synthwave": (6, 18, 32), "terminal": (2, 20, 4)}
+# In synthwave each weather has its own light along the bottom edge.
+GLOW_WEATHER = {0: (38, 14, 0), 1: (0, 14, 38), 2: (34, 16, 2), 4: (0, 24, 32), 5: (4, 8, 34),
+                6: (10, 24, 44), 7: (20, 24, 20), 8: (0, 28, 28), 9: (0, 14, 36)}
+# the condition's word in synthwave
+WORD = {0: (255, 214, 96), 1: (170, 214, 255), 4: (90, 205, 255), 5: (190, 206, 255), 6: (228, 244, 255),
+        8: (140, 240, 222), 9: (170, 214, 255)}
 
 # the temperature's digits: 4 wide, 9 high
 TALL = {ch: rows.split() for ch, rows in {
@@ -319,7 +325,7 @@ def _clouds(b, off, t, th, ramp):
 
 
 def _backdrop(off, t, th, ramp):
-    glow = GLOW[th["key"]]
+    glow = GLOW_WEATHER.get(off, GLOW["synthwave"]) if th["key"] == "synthwave" else GLOW[th["key"]]
     b = Buf([scale(glow, (y / (H - 1)) ** 2) for y in range(H)])
     if off == 0:
         _sunbeams(b, t, th, _BEAM)
@@ -422,13 +428,16 @@ def face(t, clock, before, sec, date, temp, temp_f, condition, offset, sun_elev,
     offset    which picture: a key of COND_TEXT
     sun_elev  degrees above the horizon"""
     th, cols = theme(theme_name), ACCENT[theme_name]
-    stops = colours.gradient(temp_f, condition, sun_elev, theme_name)
-    b = _backdrop(offset, t, th, banks.ramp_for(theme_name, clouds))
+    if theme_name == "synthwave":
+        c_temp, c_word = colours.heat(temp_f), WORD.get(offset, (255, 222, 180))
+    else:
+        c_temp, c_word = (lift(c) for c in colours.gradient(temp_f, condition, sun_elev, theme_name)[:2])
+    b = _backdrop(offset, t, th, banks.ramp_for(theme_name, clouds, offset))
     if offset not in SKY:
         _art(b, offset, t, th)
     _clock(b, clock, before, sec, 33, cols, t)
 
-    txt, c = "%d" % round(temp), lift(stops[0])
+    txt, c = "%d" % round(temp), c_temp
     x0 = 125 - len(txt) * 5
     pts = [(x0 + i * 5 + k, r) for i, ch in enumerate(txt)
            for r, row in enumerate(TALL[ch], 1) for k, dot in enumerate(row) if dot == "#"]
@@ -448,7 +457,7 @@ def face(t, clock, before, sec, date, temp, temp_f, condition, offset, sun_elev,
     if 34 + small_width(day) + 6 > x1:
         day = f"{date[0]} {date[2]}"
     _small(b, day, 34, 25, scale(mix(cols[1], (255, 255, 255), 0.45), 0.95))
-    _small(b, word, x1, 25, lift(stops[1]))
+    _small(b, word, x1, 25, c_word)
     return b.out()
 
 

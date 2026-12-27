@@ -18,9 +18,15 @@ SUB = 4
 
 # shadow, shade, body, light, highlight
 THEME_RAMP = {
-    "synthwave": ((30, 10, 66), (84, 34, 160), (160, 72, 240), (255, 118, 190), (255, 220, 178)),
+    "synthwave": ((14, 26, 58), (44, 76, 122), (100, 142, 186), (255, 190, 140), (255, 240, 212)),
     "cyberpunk": ((12, 12, 60), (44, 34, 150), (104, 78, 245), (84, 190, 255), (216, 250, 255)),
     "terminal": ((3, 30, 0), (10, 74, 0), (42, 170, 14), (130, 236, 84), (226, 255, 190)),
+}
+# Where a theme has another ramp for one weather (a key of picture.py's SKY).
+WEATHER_RAMP = {
+    ("synthwave", 4): ((0, 26, 42), (8, 68, 88), (44, 122, 138), (140, 200, 200), (222, 246, 238)),
+    ("synthwave", 5): ((8, 14, 40), (30, 50, 98), (80, 106, 160), (170, 190, 232), (236, 242, 255)),
+    ("synthwave", 6): ((26, 52, 92), (70, 112, 158), (136, 176, 212), (214, 232, 250), (255, 255, 255)),
 }
 # The names are the options of the Home Assistant dropdown, in lower case.
 PALETTES = {
@@ -43,9 +49,10 @@ def scale(c, k):
     return (c[0] * k, c[1] * k, c[2] * k)
 
 
-def ramp_for(theme, palette=None):
+def ramp_for(theme, palette=None, offset=None):
     """A palette by its dropdown name; anything else means the theme's own."""
-    return PALETTES.get(str(palette or "").strip().lower(), THEME_RAMP[theme])
+    own = WEATHER_RAMP.get((theme, offset), THEME_RAMP[theme])
+    return PALETTES.get(str(palette or "").strip().lower(), own)
 
 
 def weather_ramp(ramp, kind):
